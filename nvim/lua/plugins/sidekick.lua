@@ -1,3 +1,5 @@
+vim.pack.add({ "https://github.com/folke/sidekick.nvim" })
+
 -- Ensures `target` is a symlink pointing at `source`, (re)creating it if
 -- missing or stale. Used to expose skills kept in this nvim config to
 -- Copilot CLI's skills directory (~/.copilot/skills).
@@ -21,45 +23,28 @@ local function ensure_skill_symlink(source, target)
   end
 end
 
-local M = {
-  "folke/sidekick.nvim",
-  opts = {
-    nes = {
-      enabled = true,
-    },
-    cli = {
-      tools = {
-        copilot = {},
-      },
-    },
-  },
-  keys = {
-    {
-      "<tab>",
-      function()
-        if not require("sidekick").nes_jump_or_apply() then
-          return "<Tab>"
-        end
-      end,
-      mode = { "n" },
-      expr = true,
-      desc = "Sidekick NES Jump/Apply",
-    },
-    {
-      "<leader>s",
-      function()
-        require("sidekick.cli").toggle({ name = "copilot", focus = true })
-      end,
-      desc = "Sidekick Toggle Copilot CLI",
-    },
-  },
-  config = function(_, opts)
-    require("sidekick").setup(opts)
-    ensure_skill_symlink(
-      vim.fn.stdpath("config") .. "/skills/docs-rs",
-      vim.fn.expand("~/.copilot/skills/docs-rs")
-    )
-  end,
-}
+vim.keymap.set("n", "<tab>", function()
+  if not require("sidekick").nes_jump_or_apply() then
+    return "<Tab>"
+  end
+end, { expr = true, desc = "Sidekick NES Jump/Apply" })
 
-return M
+vim.keymap.set("n", "<leader>s", function()
+  require("sidekick.cli").toggle({ name = "copilot", focus = true })
+end, { desc = "Sidekick Toggle Copilot CLI" })
+
+require("sidekick").setup({
+  nes = {
+    enabled = true,
+  },
+  cli = {
+    tools = {
+      copilot = {},
+    },
+  },
+})
+
+ensure_skill_symlink(
+  vim.fn.stdpath("config") .. "/skills/docs-rs",
+  vim.fn.expand("~/.copilot/skills/docs-rs")
+)

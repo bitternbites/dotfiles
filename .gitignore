@@ -24,7 +24,6 @@ git/local/*
 nvim/cactusbuddy/
 nvim/cactusbuddy/.git
 nvim/error.log
-nvim/lazy-lock.json
 nvim/plugin/packer_compiled.*
 tmux/tmux-concentrate/
 vifm/vifm-help.txt

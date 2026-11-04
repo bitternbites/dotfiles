@@ -1,24 +1,27 @@
-return {
-  { "dstein64/vim-startuptime", cmd = "StartupTime" },
-  { "tpope/vim-fugitive", cmd = "Git" },
+vim.pack.add({
+  { src = "https://github.com/redbug312/cactusbuddy", version = "wip-reg-update" },
+  "https://github.com/echasnovski/mini.base16",
+  "https://github.com/echasnovski/mini.statusline",
+  "https://github.com/dstein64/vim-startuptime",
+  "https://github.com/tpope/vim-fugitive",
+  "https://github.com/chrisgrieser/nvim-early-retirement",
+  "https://github.com/echasnovski/mini.align",
+  "https://github.com/echasnovski/mini.operators",
+  "https://github.com/echasnovski/mini.pairs",
+  "https://github.com/kylechui/nvim-surround",
+  "https://github.com/tpope/vim-repeat",
+})
 
-  { "chrisgrieser/nvim-early-retirement", event = "VeryLazy" },
-  { "echasnovski/mini.align", event = "VeryLazy", config = true },
-  { "echasnovski/mini.operators", event = "VeryLazy", config = true },
-  { "echasnovski/mini.pairs", event = "InsertEnter", config = true },
-  { "kylechui/nvim-surround", event = "VeryLazy" },
-  { "tpope/vim-repeat", event = "VeryLazy" },
+require("mini.align").setup()
+require("mini.operators").setup()
+require("mini.pairs").setup()
 
-  {
-    dir = "/opt/repo/ardeagulps/cactusbuddy",
-    lazy = false,
-    priority = 1000,
-    dependencies = {
-      "echasnovski/mini.base16",
-      "echasnovski/mini.statusline",
-    },
-    config = function()
-      vim.cmd("colorscheme cactusbuddy")
-    end,
-  },
-}
+require("plugins.aerial")
+require("plugins.blink")
+require("plugins.diff")
+require("plugins.lsp")
+require("plugins.mason")
+require("plugins.nvim-tree")
+require("plugins.sidekick")
+require("plugins.telescope")
+require("plugins.treesitter")
