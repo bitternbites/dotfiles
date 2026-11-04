@@ -8,7 +8,6 @@ return {
   { "echasnovski/mini.pairs", event = "InsertEnter", config = true },
   { "kylechui/nvim-surround", event = "VeryLazy" },
   { "tpope/vim-repeat", event = "VeryLazy" },
-  { "wakatime/vim-wakatime", event = "BufReadPre" },
 
   {
     dir = "/opt/repo/ardeagulps/cactusbuddy",

@@ -1,6 +1,7 @@
 *
 !*/
 !.gitignore
+!Makefile
 
 !cmus/redbug312.theme
 !cmus/rc
