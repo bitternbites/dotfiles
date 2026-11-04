@@ -29,9 +29,22 @@ vim.keymap.set("n", "<tab>", function()
   end
 end, { expr = true, desc = "Sidekick NES Jump/Apply" })
 
+-- Always start a new session of the picked tool, bypassing sidekick's attach picker.
 vim.keymap.set("n", "<leader>s", function()
-  require("sidekick.cli").toggle({ name = "copilot", focus = true })
-end, { desc = "Sidekick Toggle Copilot CLI" })
+  vim.ui.select({ "copilot", "claude", "gemini" }, { prompt = "Sidekick CLI:" }, function(choice)
+    if not choice then
+      return
+    end
+    local tool = require("sidekick.config").get_tool(choice)
+    if not tool then
+      vim.notify(("sidekick: unknown tool %s"):format(choice), vim.log.levels.ERROR)
+      return
+    end
+    -- state.attach bypasses the public API, so backends must be registered first
+    require("sidekick.cli.session").setup()
+    require("sidekick.cli.state").attach({ tool = tool }, { show = true, focus = true })
+  end)
+end, { desc = "Sidekick pick CLI" })
 
 require("sidekick").setup({
   nes = {
@@ -40,6 +53,8 @@ require("sidekick").setup({
   cli = {
     tools = {
       copilot = {},
+      gemini = {},
+      claude = {},
     },
   },
 })
