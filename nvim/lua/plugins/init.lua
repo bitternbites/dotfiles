@@ -1,5 +1,5 @@
 vim.pack.add({
-  { src = "https://github.com/redbug312/cactusbuddy", version = "wip-reg-update" },
+  "https://github.com/ardeagulps/base16-cactus",
   "https://github.com/echasnovski/mini.base16",
   "https://github.com/echasnovski/mini.statusline",
   "https://github.com/dstein64/vim-startuptime",

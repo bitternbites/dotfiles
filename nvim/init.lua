@@ -7,6 +7,6 @@ require("config.autocmds")
 require("config.options")
 require("plugins")
 
-vim.cmd [[colorscheme cactusbuddy]]
+vim.cmd [[colorscheme base16-cactus]]
 
 require("config.keymaps")

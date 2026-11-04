@@ -4,15 +4,14 @@
       "rev": "28fe6e822ae344544c379d60fcb13c9519a1f08a",
       "src": "https://github.com/stevearc/aerial.nvim"
     },
+    "base16-cactus": {
+      "rev": "4e6e96bfb026f06836b9f3cd85b9af30ee5d748a",
+      "src": "https://github.com/ardeagulps/base16-cactus"
+    },
     "blink.cmp": {
       "rev": "78336bc89ee5365633bcf754d93df01678b5c08f",
       "src": "https://github.com/saghen/blink.cmp",
       "version": ">=0.0.0"
-    },
-    "cactusbuddy": {
-      "rev": "f6fd26e3de1d82f1d8cc500074f8b8e12dedac93",
-      "src": "https://github.com/redbug312/cactusbuddy",
-      "version": "'wip-reg-update'"
     },
     "friendly-snippets": {
       "rev": "b2ea5c41a150ba72fb656eedb4ed0a86d138d945",
