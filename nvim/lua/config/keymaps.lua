@@ -356,4 +356,12 @@ map('n', '<f6>', function() run_in_floating_terminal("make start") end)
 map('n', '<f7>', function() run_in_floating_terminal("make debug") end)
 map('n', '<f8>', function() run_in_floating_terminal("make check") end)
 
+-- Clicks on another window are dropped so the mouse never steals window focus.
+for _, key in ipairs({ '<LeftMouse>', '<RightMouse>', '<MiddleMouse>' }) do
+  map({ 'n', 'v', 'i', 't' }, key, function()
+    local win = vim.fn.getmousepos().winid
+    return (win == 0 or win == vim.api.nvim_get_current_win()) and key or ''
+  end, { expr = true })
+end
+
 return M

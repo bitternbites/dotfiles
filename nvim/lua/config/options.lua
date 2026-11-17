@@ -10,7 +10,7 @@ vim.o.completeopt = 'menu,menuone,popup'
 vim.o.autocomplete = false
 vim.o.shortmess = vim.o.shortmess .. 'c'
 vim.o.backspace = vim.o.backspace .. ',nostop'
-vim.o.mouse = ''
+vim.o.mouse = 'a'  -- 'a' so clicks reach :terminal jobs (e.g. claude in sidekick)
 
 vim.o.compatible = false
 vim.o.formatprg = 'par -w 72'
