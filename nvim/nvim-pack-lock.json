@@ -1,9 +1,5 @@
 {
   "plugins": {
-    "aerial.nvim": {
-      "rev": "28fe6e822ae344544c379d60fcb13c9519a1f08a",
-      "src": "https://github.com/stevearc/aerial.nvim"
-    },
     "base16-cactus": {
       "rev": "4e6e96bfb026f06836b9f3cd85b9af30ee5d748a",
       "src": "https://github.com/ardeagulps/base16-cactus"
@@ -34,6 +30,14 @@
       "src": "https://github.com/echasnovski/mini.diff",
       "version": ">=0.0.0"
     },
+    "mini.extra": {
+      "rev": "8ed483ebaea4610c4b5e7b0fcc28854225946ddd",
+      "src": "https://github.com/echasnovski/mini.extra"
+    },
+    "mini.files": {
+      "rev": "52b6a0ff498edd0755c71c3476b30ba07798989a",
+      "src": "https://github.com/echasnovski/mini.files"
+    },
     "mini.operators": {
       "rev": "9e844663fe217bae78e857b7dc59468d8ee6d425",
       "src": "https://github.com/echasnovski/mini.operators"
@@ -41,6 +45,10 @@
     "mini.pairs": {
       "rev": "03eb1f0062a2cee5314d1ac3939246e4bb21352e",
       "src": "https://github.com/echasnovski/mini.pairs"
+    },
+    "mini.pick": {
+      "rev": "406d41308e58486ea5c3352f5821c4cd9992af65",
+      "src": "https://github.com/echasnovski/mini.pick"
     },
     "mini.statusline": {
       "rev": "d7133a9a244a8d93ccee42ff37fb9499af5956fb",
@@ -61,10 +69,6 @@
     "nvim-surround": {
       "rev": "8b47db616ef658b8fc27e61db2896aa2f40134de",
       "src": "https://github.com/kylechui/nvim-surround"
-    },
-    "nvim-tree.lua": {
-      "rev": "45f82f7b2c68c3e2bedbf6ad1d8d687a78e6faf4",
-      "src": "https://github.com/kyazdani42/nvim-tree.lua"
     },
     "nvim-treesitter": {
       "rev": "a9c4e1457e2e59f1b82c8f78dcdb3b2517555200",

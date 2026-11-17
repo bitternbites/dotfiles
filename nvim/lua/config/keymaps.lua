@@ -11,7 +11,6 @@ map('n', '<leader>yw', custom("toggle_wrap"))
 
 map('n', '<f10>', '<cmd>let @+ = expand("%:p")<cr><cmd>echo "Copied: ".expand("%:p")<cr>')
 
-map({ 'n', 'v' }, '<leader>c', vim.lsp.buf.code_action)
 map({ 'n', 'v' }, 'gra', vim.lsp.buf.code_action)
 map('n', '<leader>l', function() vim.diagnostic.open_float { border = 'single' } end)
 map('n', '<leader>p', ':lua=')
@@ -351,6 +350,8 @@ end
 
 map({ 'n', 't' }, '<f9>', toggle_terminal)
 map('n', '<f3>', git_blame_float)
+map('n', '<leader>gb', git_blame_float)
+map('n', '<leader>gs', '<cmd>Git<cr>')
 map('n', '<f5>', function() run_in_floating_terminal("make build") end)
 map('n', '<f6>', function() run_in_floating_terminal("make start") end)
 map('n', '<f7>', function() run_in_floating_terminal("make debug") end)

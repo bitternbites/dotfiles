@@ -37,9 +37,6 @@ end)
 vim.keymap.set("n", "<leader>fr", function()
   require('telescope.builtin').lsp_references()
 end)
-vim.keymap.set("n", "<leader>fs", function()
-  require('telescope').extensions.aerial.aerial()
-end)
 
 local telescope = require('telescope')
 
@@ -62,12 +59,10 @@ telescope.setup {
     },
     project = {
       theme = "dropdown",
-      sync_with_nvim_tree = true,
     }
   }
 }
 
 telescope.load_extension('project')
-telescope.load_extension('aerial')
 telescope.load_extension('bibtex')
 telescope.load_extension('ui-select')

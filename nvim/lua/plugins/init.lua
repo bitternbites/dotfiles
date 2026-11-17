@@ -13,15 +13,14 @@ vim.pack.add({
 })
 
 require("mini.align").setup()
-require("mini.operators").setup()
+require("mini.operators").setup({ replace = { prefix = "gR" }, exchange = { prefix = "cx" } })  -- keep gr* (LSP) and gx built-ins
 require("mini.pairs").setup()
 
-require("plugins.aerial")
 require("plugins.blink")
 require("plugins.diff")
 require("plugins.lsp")
+require("plugins.mini")
 require("plugins.mason")
-require("plugins.nvim-tree")
 require("plugins.sidekick")
 require("plugins.telescope")
 require("plugins.treesitter")
