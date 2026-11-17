@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Print the Raspberry Pi 5 wlan0 IPv4 address via the USB serial console.
+# Works regardless of DHCP-assigned address.
+# Usage: probe-pi5.sh [-v] [/dev/ttyUSB0]
+set -uo pipefail
+
+VERBOSE=0
+if [ "${1:-}" = "-v" ]; then
+    VERBOSE=1
+    shift
+fi
+
+PORT="${1:-/dev/ttyUSB0}"
+BAUD=115200
+OUT="$(mktemp)"
+reader=""
+trap '[ -n "$reader" ] && kill "$reader" 2>/dev/null; rm -f "$OUT"' EXIT
+
+log() { [ "$VERBOSE" -eq 1 ] && echo "[probe] $*" >&2; return 0; }
+
+log "port=$PORT baud=$BAUD"
+[ -e "$PORT" ] || { echo "error: $PORT not found" >&2; exit 1; }
+
+stty -F "$PORT" "$BAUD" raw -echo || exit 1
+log "serial configured, starting reader"
+cat "$PORT" > "$OUT" &
+reader=$!
+sleep 1
+log "sending: ip -4 -br addr show wlan0"
+printf 'echo __BEGIN__; ip -4 --color=never -br addr show wlan0; echo __END__\r\n' > "$PORT"
+sleep 4
+
+log "raw capture ($(wc -c < "$OUT") bytes):"
+[ "$VERBOSE" -eq 1 ] && sed 's/\x1b\[[0-9;?]*[a-zA-Z]//g' "$OUT" | tr -d '\r' | sed 's/^/[probe]   /' >&2
+
+addr=$(sed 's/\x1b\[[0-9;?]*[a-zA-Z]//g' "$OUT" | tr -d '\r' \
+    | sed -n '/__BEGIN__/,/__END__/p' | grep -v '__' \
+    | grep -oE '[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+' | head -1 || true)
+log "parsed address: ${addr:-<none>}"
+
+if [ -z "$addr" ]; then
+    echo "error: no wlan0 IPv4 address found (Wi-Fi down or no response)" >&2
+    exit 1
+fi
+echo "$addr"

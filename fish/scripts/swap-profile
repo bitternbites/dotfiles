@@ -12,7 +12,7 @@ declare -A GIT_CONFIG=(
     [bittern]=bittern_config
 )
 declare -A SSH_KEY=(
-    [foxtron]=foxtron_id_rsa
+    [foxtron]=foxtron_id_ed25519
     [private]=private_id_rsa
     [bittern]=bittern_id_ed25519
 )
@@ -52,7 +52,8 @@ for p in "${!GIT_CONFIG[@]}"; do
     [ "${GIT_CONFIG[$p]}" = "$prev_git" ] && previous=$p
 done
 
-if [ "$previous" = "$profile" ]; then
+prev_key=$(basename "$(readlink "$SSH_DIR/id_rsa")" 2>/dev/null)
+if [ "$previous" = "$profile" ] && [ "$prev_key" = "${SSH_KEY[$profile]}" ]; then
     echo "Already on $profile"
     current
     exit 0
