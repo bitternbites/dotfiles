@@ -27,7 +27,6 @@ bind stage P ?git push origin
 
 bind refs M ?git merge %(branch) --no-ff
 bind refs F ?git merge %(branch) --ff
-bind refs R ?git branch -m %(branch) "%(prompt Enter moved branch name: )"
 bind refs : ?git push %(remote) :%(branch)
 
 bind generic g     none
@@ -35,6 +34,7 @@ bind generic gg    move-first-line
 bind generic G     move-last-line
 bind generic <C-f> move-page-down
 bind generic <C-b> move-page-up
+bind generic R     refresh
 
 bind generic <Up>    none
 bind generic <Down>  none
