@@ -1,0 +1,23 @@
+#!/bin/bash
+# Follows the TBOX ota-ecu service over adb, and logs in again whenever adb
+# shell gets stuck. The adb-login password stays outside this repo because the
+# repo is pushed to GitHub.
+set -u
+PASSWORD_FILE=${TBOX_ADB_PASSWORD_FILE:-$HOME/.local/share/tbox-adb-password}
+
+login_if_stuck() {
+    timeout 5 adb shell true >/dev/null 2>&1 && return
+    echo "== adb shell is stuck, log in again"
+    timeout 10 adb shell "adb-login '$(cat "$PASSWORD_FILE")'"
+}
+
+while true; do
+    echo "== wait for the TBOX on adb"
+    adb wait-for-device
+    login_if_stuck
+    echo "== $(date '+%F %T')"
+    timeout 10 adb shell 'systemctl is-active ota-ecu; netstat -ltn | grep 22145'
+    timeout 10 adb shell true >/dev/null 2>&1 && adb shell journalctl -a -f -n 20 -u ota-ecu  # -a keeps ota-ecu's own colors
+    echo "== adb disconnected, retry in 2 seconds"
+    sleep 2
+done

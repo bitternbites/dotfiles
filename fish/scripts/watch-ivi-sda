@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Follows the otaecu logcat on the IVI, and resumes it after the USB link drops.
+
+usage() {
+    echo Usage: $(basename $0) [LINES]
+    echo Prints the last LINES of the log buffer first, 2000 by default.
+    exit 1
+}
+[ $# -gt 1 ] && usage
+
+lines=${1:-2000}
+while true; do
+    adb wait-for-device
+    adb logcat -T "$lines" -v color -v time -s OtaEcu:V RustService:V BootReceiver:V
+    echo "--- logcat ended at $(date +%T), reconnecting"
+    # Lines already printed must not repeat after a reconnect.
+    lines=1
+    sleep 1
+done
