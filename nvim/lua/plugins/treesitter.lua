@@ -19,15 +19,22 @@ local languages = {
   "vim", "vimdoc"
 }
 
--- Setup nvim-treesitter core
-require("nvim-treesitter.config").setup({
-  ensure_installed = languages,
-})
+-- Install missing parsers and queries; nvim-treesitter main has no ensure_installed
+require("nvim-treesitter").install(languages)
 
 -- Enable highlighting via autocommand for supported filetypes
 vim.api.nvim_create_autocmd("FileType", {
   pattern = languages,
   callback = function()
     pcall(vim.treesitter.start)
+  end,
+})
+
+-- Restart highlighting when a buffer is read again, as a reload may leave it detached
+vim.api.nvim_create_autocmd("BufReadPost", {
+  callback = function(ev)
+    if vim.tbl_contains(languages, vim.bo[ev.buf].filetype) then
+      pcall(vim.treesitter.start, ev.buf)
+    end
   end,
 })

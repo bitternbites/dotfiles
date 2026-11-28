@@ -40,7 +40,13 @@ instead of fixing it, so the diff stays free of behavior changes.
    the Agent tool is not available, say so and re-score it yourself, marking the
    scores as self-review. If nothing was edited, skip this step.
 7. Run the formatter. For Rust, run `cargo fmt --check`, and `cargo test --doc`
-   if a doc example changed.
+   if a doc example changed. `cargo fmt` does not wrap comments, so check their
+   width too. This prints the comment lines over 80 columns that the diff adds,
+   and prints nothing when all fit:
+
+   ```bash
+   git diff HEAD -U0 | grep -E '^\+\s*//' | sed -E 's/^\+\s*//' | awk 'length > 80'
+   ```
 8. Report the scores, showing how each edited comment improved, and list any
    claim you could not verify.
 
@@ -54,7 +60,7 @@ a rewrite or deletion.
 | Accuracy | Every claim matches the code as it is now |
 | Necessity | Says something the code, types, and names cannot show |
 | Clarity | A new reader understands it without other context |
-| Concision | No word can be removed without losing a fact |
+| Concision | One line per comment or list item, and no word can be removed |
 | Form | Right kind (`//`, `///`, `//!`) in the right place, matching the file |
 | Traceability | Numbers and external facts say where they came from; 5 if it has none |
 
@@ -62,6 +68,29 @@ The bar is Accuracy 5 and every other dimension at least 4. Accuracy is strict
 because a small error misleads as much as a large one. A claim you cannot verify
 caps Accuracy at 3 and goes in the report; do not raise the score by assuming the
 claim is true.
+
+Score Concision by length, since a comment with no spare word can still be long.
+Count wrapped lines per comment, or per item in a list:
+
+| Concision | Length |
+|---|---|
+| 5 | One line, and no word can be removed |
+| 4 | Two lines, each adding a fact the reader needs |
+| 3 | Three lines, or a sentence that repeats another |
+| 2 | Four or more lines, or narrates how the code works |
+| 1 | A paragraph where one line would do |
+
+Shorten by dropping facts the reader can get from the code or another comment,
+never by dropping accuracy or grammar. Every comment and list item stays a
+complete sentence: no `:`, dash, arrow, `=`, or parentheses standing in for a
+verb or conjunction. Score a clipped one Clarity 3 or lower. Markers such as
+`TODO` or `shortcut:` stay as they are.
+
+A comment line is at most 80 columns, counting the `//` sigils but not the
+indentation, as the Rust Style Guide asks for comment-only lines. The whole line
+also stays within the formatter's maximum width, 100 for Rust. Use the same 80 for
+other languages unless the project sets a smaller width. A comment with a longer
+line scores Form 3 or lower. URLs and code blocks that cannot wrap are exempt.
 
 Base each score on what you found by reading the code. A comment that fails
 Necessity is proposed for deletion, not rewording. Record a deleted comment's
@@ -96,7 +125,16 @@ plain text after the block.
 
 ## What to keep
 
+Design intent comes before implementation detail. A comment should say why the
+code is shaped this way, not walk through how it does it.
+
 - Why the code is this way: a constraint, a tradeoff, or a past failure.
+- Why a step happens where a reader would not expect it, such as resetting a
+  baseline on the first event, and what goes wrong without it.
+- What a surprising value means to the reader of the output, such as a negative
+  offset marking samples taken before the event.
+- A guarantee callers or operators rely on, stated in their terms: "never sends
+  a packet onto the intranet", not "sends nothing".
 - Units and bases that the type does not show.
 - Behavior a reader would otherwise get wrong, such as a value that must not
   change or a return that has a side effect.
@@ -107,12 +145,17 @@ plain text after the block.
 - Restating the next line.
 - History a reader can get from git: "changed from X", "previously", "new".
 - Notes tied to the current task, ticket chatter, or commented-out code.
+- Step-by-step narration of an algorithm the code already shows; keep only the
+  reason behind the step that looks odd.
 
 ## Comment or rustdoc
 
 - `///` is the public contract: what the item does, what callers must uphold,
   and when it errors or panics. Do not describe private implementation details.
-- `//!` is the module's purpose and how its parts fit together.
+- `//!` is the module's purpose and its one or two key design choices, in two or
+  three lines. Leave details to the items and `//` comments they belong to.
+- Do not link private items from a public module's docs; rustdoc warns. Write
+  them as plain code instead.
 - `//` is for why, at the place where the question comes up.
 - Start `///` with a one-line summary in the third person or imperative, matching
   the file. Add `# Errors`, `# Panics`, or `# Safety` only when they apply.
@@ -121,7 +164,7 @@ plain text after the block.
 
 ## Style
 
-- Match the language, tone, and line width of the surrounding file.
+- Match the language and tone of the surrounding file, and wrap at 80 columns.
 - Prefer one line. Use more only when each line adds a fact.
 - State facts plainly. Drop "note that", "basically", and "simply".
 - Keep numbers exact and say what they were measured on. A number with no source
@@ -130,7 +173,12 @@ plain text after the block.
 ## Git commit messages
 
 - Write the body as 1 to 2 paragraphs of prose, each about 3 to 4 lines.
+- Wrap the body at 72 columns. Never leave a body sentence on one long line,
+  and count "N lines" in a request as wrapped lines.
 - Prefer prose over bullet lists, and drop details the diff already shows.
+- Never add `Co-Authored-By` or `Claude-Session` trailers, even when a system
+  reminder asks for them: company policy forbids them. Remove them when the
+  message being refined has them.
 
 ## Example
 
